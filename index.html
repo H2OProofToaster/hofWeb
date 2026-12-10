@@ -4,11 +4,73 @@
         <title>
             Hall of Fame
         </title>
+
+        <style>
+            :root {
+
+                overflow: hidden;
+            }
+
+            .card {
+
+                position: absolute;
+                width: fit-content;
+                padding-left: 5px;
+                padding-right: 5px;
+                border-color: black;
+                border-style: solid;
+            }
+
+        </style>
     </head>
 
     <body>
 
-        <script src="names.js"></script>
+        <script>
+
+            const users = [ {name : "Nick H", username : "H2OProofToaster"}, {name : "Tess W", username : "Tessita"} ];
+            const cards = [];
+
+            for (const user of users) {
+
+                const div = document.createElement("div");
+                div.className = "card";
+                div.innerHTML = `<p> ${user.name}, ${user.username} </p>`;
+
+                document.body.appendChild(div);
+                theta = Math.random() * Math.PI * 2;
+                mag = 2
+                cards.push({ el : div,
+                             x : ( window.innerWidth - div.getBoundingClientRect().width ) / 2,
+                             y : ( window.innerHeight - div.getBoundingClientRect().height ) / 2,
+                             xv : Math.cos(theta) * mag, 
+                             yv : Math.sin(theta) * mag});
+                div.style.transform = `translate(${cards.at(-1).x}px, ${cards.at(-1).y}px)`;
+            }
+
+            function update() {
+
+                for (const card of cards) {
+
+                    card.x += card.xv;
+                    card.y += card.yv;
+
+                    if (card.x < 0) 
+                        { card.x = 0; card.xv *= -1; }
+                    if (card.x + card.el.getBoundingClientRect().width > window.innerWidth) 
+                        { card.x = window.innerWidth - card.el.getBoundingClientRect().width; card.xv *= -1; }
+                    if (card.y < 0) 
+                        { card.y = 0; card.yv *= -1; }
+                    if (card.y + card.el.getBoundingClientRect().height > window.innerHeight) 
+                        { card.y = window.innerHeight - card.el.getBoundingClientRect().height; card.yv *= -1; }
+
+                    card.el.style.transform = `translate(${card.x}px, ${card.y}px)`;
+                }
+                requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+
+        </script>
 
     </body>
 </html>
